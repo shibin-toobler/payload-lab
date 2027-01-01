@@ -1,164 +1,275 @@
 :root {
-  --font-mono: 'Roboto Mono', monospace;
+  --yellow: #ffc533;
+  --navy: #14213d;
+  --pale-blue: #d5e6f5;
+  --line: #c3cedb;
+  --white: #ffffff;
+
+  --container: 992px;
+  --text-width: 720px;
+  --gutter: 24px;
+  --band-space: 80px;
 }
 
-* {
+/* Base */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  font-size: 18px;
-  line-height: 32px;
-
-  background: rgb(0, 0, 0);
-  -webkit-font-smoothing: antialiased;
-}
-
-html,
-body,
-#app {
-  height: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: system-ui;
-  font-size: 18px;
-  line-height: 32px;
-
   margin: 0;
-  color: rgb(1000, 1000, 1000);
-
-  @media (max-width: 1024px) {
-    font-size: 15px;
-    line-height: 24px;
-  }
+  background: var(--white);
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
 
 h1 {
-  margin: 40px 0;
-  font-size: 64px;
-  line-height: 70px;
-  font-weight: bold;
-
-  @media (max-width: 1024px) {
-    margin: 24px 0;
-    font-size: 42px;
-    line-height: 42px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 38px;
-    line-height: 38px;
-  }
-
-  @media (max-width: 400px) {
-    font-size: 32px;
-    line-height: 32px;
-  }
+  max-width: var(--text-width);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
-p {
-  margin: 24px 0;
-
-  @media (max-width: 1024px) {
-    margin: calc(var(--base) * 0.75) 0;
-  }
+h2 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 a {
-  color: currentColor;
-
-  &:focus {
-    opacity: 0.8;
-    outline: none;
-  }
-
-  &:active {
-    opacity: 0.7;
-    outline: none;
-  }
+  color: inherit;
 }
 
-svg {
-  vertical-align: middle;
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
 }
 
-.home {
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keeps content in the centred column */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* Header and footer */
+
+.site-header .container {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   align-items: center;
-  height: 100vh;
-  padding: 45px;
-  max-width: 1024px;
-  margin: 0 auto;
-  overflow: hidden;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 26px;
+}
 
-  @media (max-width: 400px) {
-    padding: 24px;
+.site-header a {
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-name {
+  font-weight: 800;
+}
+
+.site-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.site-footer {
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+
+/* Bands: full-width sections. Put a .container inside each one. */
+
+.band {
+  padding-block: var(--band-space);
+}
+
+.band-yellow {
+  background: var(--yellow);
+}
+
+.band-blue {
+  background: var(--pale-blue);
+}
+
+.band-navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* Large intro text under a heading */
+.lead {
+  max-width: 640px;
+  margin-top: 28px;
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+.banner-date {
+  margin-top: 24px;
+}
+
+/* Hero block */
+
+.hero {
+  padding-block: clamp(72px, 11.25vw, 144px);
+}
+
+.hero h1 {
+  max-width: none;
+  font-size: clamp(44px, 8.125vw, 104px);
+}
+
+/* Long text: About body and blog posts */
+
+.prose {
+  max-width: var(--text-width);
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 18px;
+}
+
+.prose h2 {
+  margin: 40px 0 18px;
+}
+
+/* Bold underlined link, such as "See all posts" */
+.text-link {
+  display: inline-block;
+  margin-top: 24px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* Post list */
+
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h2 + .post-list {
+  margin-top: 24px;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  column-gap: 24px;
+  align-items: baseline;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.post-row time {
+  font-size: 16px;
+}
+
+.post-row h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.post-row h3 a {
+  text-decoration: none;
+}
+
+.post-row h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.post-row p {
+  margin-top: 8px;
+}
+
+/* Faq block */
+
+.faq-list {
+  max-width: 704px;
+  margin-top: 24px;
+}
+
+.faq-list details {
+  padding-block: 18px;
+  border-top: 1px solid var(--navy);
+}
+
+.faq-list summary {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.faq-list details p {
+  margin-top: 12px;
+}
+
+/* Cta block */
+
+.cta-link {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 9px;
+}
+
+/* Small screens */
+
+@media (max-width: 640px) {
+  :root {
+    --band-space: 56px;
   }
 
-  .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex-grow: 1;
-
-    h1 {
-      text-align: center;
-    }
+  .post-row {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+    padding-block: 24px;
   }
 
-  .links {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    a {
-      text-decoration: none;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-    }
-
-    .admin {
-      color: rgb(0, 0, 0);
-      background: rgb(1000, 1000, 1000);
-      border: 1px solid rgb(0, 0, 0);
-    }
-
-    .docs {
-      color: rgb(1000, 1000, 1000);
-      background: rgb(0, 0, 0);
-      border: 1px solid rgb(1000, 1000, 1000);
-    }
+  .post-row h3 {
+    font-size: 22px;
   }
 
-  .footer {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    @media (max-width: 1024px) {
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    .codeLink {
-      text-decoration: none;
-      padding: 0 0.5rem;
-      background: rgb(60, 60, 60);
-      border-radius: 4px;
-    }
+  .lead {
+    font-size: 19px;
   }
 }
