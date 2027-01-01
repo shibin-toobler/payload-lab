@@ -1,0 +1,42 @@
+import type { Block, CollectionConfig } from 'payload'
+
+const Hero: Block = {
+  slug: 'hero',
+  fields: [
+    { name: 'heading', type: 'text', required: true },
+    { name: 'subheading', type: 'textarea' },
+  ],
+}
+
+const Faq: Block = {
+  slug: 'faq',
+  fields: [
+    {
+      name: 'items',
+      type: 'array',
+      fields: [
+        { name: 'question', type: 'text', required: true },
+        { name: 'answer', type: 'textarea', required: true },
+      ],
+    },
+  ],
+}
+
+const Cta: Block = {
+  slug: 'cta',
+  fields: [
+    { name: 'text', type: 'text', required: true },
+    { name: 'link', type: 'text', required: true },
+  ],
+}
+
+export const Pages: CollectionConfig = {
+  slug: 'pages',
+  admin: { useAsTitle: 'title' },
+  access: { read: () => true },
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    { name: 'slug', type: 'text', required: true, unique: true },
+    { name: 'layout', type: 'blocks', blocks: [Hero, Faq, Cta] },
+  ],
+}
