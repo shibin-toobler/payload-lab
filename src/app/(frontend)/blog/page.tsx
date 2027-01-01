@@ -3,6 +3,13 @@ import config from '@payload-config'
 
 import { PostList } from '@/components/PostList'
 
+const intro = 'Short notes on what worked, what broke and why.'
+
+export const metadata = {
+  title: 'Blog',
+  description: intro,
+}
+
 export const revalidate = 60
 
 export default async function BlogPage() {
@@ -18,7 +25,7 @@ export default async function BlogPage() {
       <section className="band band-yellow">
         <div className="container">
           <h1>Blog</h1>
-          <p className="lead">Short notes on what worked, what broke and why.</p>
+          <p className="lead">{intro}</p>
         </div>
       </section>
       <section className="band">

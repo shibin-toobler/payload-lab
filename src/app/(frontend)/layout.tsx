@@ -7,7 +7,10 @@ const font = Bricolage_Grotesque({ subsets: ['latin'] })
 
 export const metadata = {
   description: 'A small test site built with Next.js and Payload.',
-  title: 'Payload Lab',
+  title: {
+    default: 'Payload Lab',
+    template: '%s | Payload Lab',
+  },
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {

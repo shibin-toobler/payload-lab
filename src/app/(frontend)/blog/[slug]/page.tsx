@@ -1,13 +1,17 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { cache } from 'react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 
 import { PostDate } from '@/components/PostList'
 
-export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
+type Props = { params: Promise<{ slug: string }> }
+
+// `cache` lets the title and the page share one database read.
+const getPost = cache(async (slug: string) => {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'posts',
@@ -15,7 +19,21 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     limit: 1,
   })
 
-  const post = docs[0]
+  return docs[0]
+})
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const post = await getPost(slug)
+  if (!post) return {}
+
+  // Without a summary, the description from layout.tsx is used.
+  return { title: post.title, ...(post.summary && { description: post.summary }) }
+}
+
+export default async function PostPage({ params }: Props) {
+  const { slug } = await params
+  const post = await getPost(slug)
   if (!post) notFound()
 
   return (
