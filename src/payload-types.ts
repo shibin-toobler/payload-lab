@@ -174,6 +174,8 @@ export interface Post {
   id: string;
   title: string;
   slug: string;
+  summary?: string | null;
+  publishedAt?: string | null;
   cover?: (string | null) | Media;
   content?: {
     root: {
@@ -211,6 +213,7 @@ export interface Page {
             blockType: 'hero';
           }
         | {
+            heading?: string | null;
             items?:
               | {
                   question: string;
@@ -228,6 +231,32 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'cta';
+          }
+        | {
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            heading?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'latestPosts';
           }
       )[]
     | null;
@@ -364,6 +393,8 @@ export interface MediaSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  summary?: T;
+  publishedAt?: T;
   cover?: T;
   content?: T;
   updatedAt?: T;
@@ -390,6 +421,7 @@ export interface PagesSelect<T extends boolean = true> {
         faq?:
           | T
           | {
+              heading?: T;
               items?:
                 | T
                 | {
@@ -405,6 +437,20 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               text?: T;
               link?: T;
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        latestPosts?:
+          | T
+          | {
+              heading?: T;
               id?: T;
               blockName?: T;
             };

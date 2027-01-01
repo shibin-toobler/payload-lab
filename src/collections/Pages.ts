@@ -11,6 +11,7 @@ const Hero: Block = {
 const Faq: Block = {
   slug: 'faq',
   fields: [
+    { name: 'heading', type: 'text' },
     {
       name: 'items',
       type: 'array',
@@ -30,6 +31,16 @@ const Cta: Block = {
   ],
 }
 
+const RichText: Block = {
+  slug: 'richText',
+  fields: [{ name: 'content', type: 'richText', required: true }],
+}
+
+const LatestPosts: Block = {
+  slug: 'latestPosts',
+  fields: [{ name: 'heading', type: 'text' }],
+}
+
 export const Pages: CollectionConfig = {
   slug: 'pages',
   admin: { useAsTitle: 'title' },
@@ -37,6 +48,6 @@ export const Pages: CollectionConfig = {
   fields: [
     { name: 'title', type: 'text', required: true },
     { name: 'slug', type: 'text', required: true, unique: true },
-    { name: 'layout', type: 'blocks', blocks: [Hero, Faq, Cta] },
+    { name: 'layout', type: 'blocks', blocks: [Hero, Faq, Cta, RichText, LatestPosts] },
   ],
 }
