@@ -8,6 +8,7 @@ import { cache } from 'react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 
 import { PostDate } from '@/components/PostList'
+import type { Post } from '@/payload-types'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -23,13 +24,37 @@ const getPost = cache(async (slug: string) => {
   return docs[0]
 })
 
+// Payload returns only an id if the image was deleted.
+const getCover = (post: Post) => (typeof post.cover === 'object' ? post.cover : null)
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await getPost(slug)
   if (!post) return {}
 
-  // Without a summary, the description from layout.tsx is used.
-  return { title: post.title, ...(post.summary && { description: post.summary }) }
+  const cover = getCover(post)
+
+  return {
+    title: post.title,
+    // Without a summary, the description from layout.tsx is used.
+    ...(post.summary && { description: post.summary }),
+    // Shown when the link is shared, for example on WhatsApp or LinkedIn.
+    openGraph: {
+      type: 'article',
+      siteName: 'Payload Lab',
+      title: post.title,
+      ...(cover?.url && {
+        images: [
+          {
+            url: cover.url,
+            alt: cover.alt,
+            width: cover.width ?? undefined,
+            height: cover.height ?? undefined,
+          },
+        ],
+      }),
+    },
+  }
 }
 
 export default async function PostPage({ params }: Props) {
@@ -37,8 +62,7 @@ export default async function PostPage({ params }: Props) {
   const post = await getPost(slug)
   if (!post) notFound()
 
-  // Payload returns only an id if the image was deleted.
-  const cover = typeof post.cover === 'object' ? post.cover : null
+  const cover = getCover(post)
 
   return (
     <article>
