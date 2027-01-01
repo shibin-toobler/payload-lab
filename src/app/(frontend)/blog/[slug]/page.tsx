@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -36,6 +37,9 @@ export default async function PostPage({ params }: Props) {
   const post = await getPost(slug)
   if (!post) notFound()
 
+  // Payload returns only an id if the image was deleted.
+  const cover = typeof post.cover === 'object' ? post.cover : null
+
   return (
     <article>
       <header className="band band-yellow">
@@ -48,6 +52,17 @@ export default async function PostPage({ params }: Props) {
       </header>
       <div className="band">
         <div className="container">
+          {cover?.url && cover.width && cover.height && (
+            <Image
+              className="post-cover"
+              src={cover.url}
+              alt={cover.alt}
+              width={cover.width}
+              height={cover.height}
+              sizes="(max-width: 768px) 100vw, 720px"
+              preload
+            />
+          )}
           {post.content && <RichText className="prose" data={post.content} />}
           <Link href="/blog" className="text-link">
             Back to all posts

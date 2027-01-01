@@ -151,6 +151,13 @@ img {
   font-size: clamp(44px, 8.125vw, 104px);
 }
 
+/* Cover image at the top of a blog post */
+.post-cover {
+  width: 100%;
+  max-width: var(--text-width);
+  margin-bottom: 40px;
+}
+
 /* Long text: About body and blog posts */
 
 .prose {
