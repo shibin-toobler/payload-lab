@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import React from 'react'
 
+import { notDraft } from '@/access/published'
 import { RenderBlocks } from '@/components/RenderBlocks'
 
 export const revalidate = 60
@@ -11,7 +12,7 @@ export default async function HomePage() {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'pages',
-    where: { slug: { equals: 'home' } },
+    where: { and: [{ slug: { equals: 'home' } }, notDraft] },
     limit: 1,
   })
 

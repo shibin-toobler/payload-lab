@@ -7,6 +7,7 @@ import config from '@payload-config'
 import { cache } from 'react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 
+import { notDraft } from '@/access/published'
 import { PostDate } from '@/components/PostList'
 import type { Post } from '@/payload-types'
 
@@ -17,7 +18,7 @@ const getPost = cache(async (slug: string) => {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'posts',
-    where: { slug: { equals: slug } },
+    where: { and: [{ slug: { equals: slug } }, notDraft] },
     limit: 1,
   })
 

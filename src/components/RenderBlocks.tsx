@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 import React from 'react'
 
+import { notDraft } from '@/access/published'
 import type { Page } from '@/payload-types'
 import { PostList } from './PostList'
 
@@ -66,6 +67,7 @@ async function LatestPosts({ heading }: { heading?: string | null }) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'posts',
+    where: notDraft,
     sort: ['-publishedAt', '-createdAt'],
     limit: 3,
   })

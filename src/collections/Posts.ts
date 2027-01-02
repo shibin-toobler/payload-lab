@@ -1,9 +1,17 @@
 import type { CollectionConfig } from 'payload'
 
+import { loggedIn, publishedOrLoggedIn } from '../access/published'
+import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidateSite'
+
 export const Posts: CollectionConfig = {
   slug: 'posts',
   admin: { useAsTitle: 'title' },
-  access: { read: () => true },
+  access: { read: publishedOrLoggedIn, readVersions: loggedIn },
+  versions: { drafts: true, maxPerDoc: 20 },
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
   fields: [
     { name: 'title', type: 'text', required: true },
     {

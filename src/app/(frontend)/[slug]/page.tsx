@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { cache } from 'react'
 
+import { notDraft } from '@/access/published'
 import { RenderBlocks } from '@/components/RenderBlocks'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -13,7 +14,7 @@ const getPage = cache(async (slug: string) => {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'pages',
-    where: { slug: { equals: slug } },
+    where: { and: [{ slug: { equals: slug } }, notDraft] },
     limit: 1,
   })
 

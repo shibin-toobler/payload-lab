@@ -1,6 +1,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
+import { notDraft } from '@/access/published'
 import { PostList } from '@/components/PostList'
 
 const intro = 'Short notes on what worked, what broke and why.'
@@ -16,6 +17,7 @@ export default async function BlogPage() {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'posts',
+    where: notDraft,
     sort: ['-publishedAt', '-createdAt'],
     pagination: false, // every post, not just the first 10
   })

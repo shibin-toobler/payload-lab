@@ -1,5 +1,8 @@
 import type { Block, CollectionConfig } from 'payload'
 
+import { loggedIn, publishedOrLoggedIn } from '../access/published'
+import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidateSite'
+
 const Hero: Block = {
   slug: 'hero',
   fields: [
@@ -44,7 +47,12 @@ const LatestPosts: Block = {
 export const Pages: CollectionConfig = {
   slug: 'pages',
   admin: { useAsTitle: 'title' },
-  access: { read: () => true },
+  access: { read: publishedOrLoggedIn, readVersions: loggedIn },
+  versions: { drafts: true, maxPerDoc: 20 },
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
   fields: [
     { name: 'title', type: 'text', required: true },
     {
