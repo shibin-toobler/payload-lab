@@ -32,8 +32,24 @@ export const Posts: CollectionConfig = {
         // Not `defaultValue`: Payload also applies that when reading, so older
         // posts without a date would always show today's date.
         beforeChange: [
-          ({ operation, value }) =>
-            operation === 'create' ? (value ?? new Date().toISOString()) : value,
+          async ({ data, originalDoc, req, value }) => {
+            if (value) return value // already set, or chosen in the admin
+
+            // Older live posts have no date and show `createdAt`. Keep that date
+            // when they are edited, instead of changing it to today.
+            if (originalDoc?.id) {
+              const live = await req.payload.findByID({
+                collection: 'posts',
+                id: originalDoc.id,
+                depth: 0,
+                disableErrors: true,
+                req,
+              })
+              if (live?._status === 'published') return live.createdAt
+            }
+
+            return data?._status === 'published' ? new Date().toISOString() : value
+          },
         ],
       },
     },
